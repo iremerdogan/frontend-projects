@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Calculator</title>
+		<style>
+
+			body{
+				background-color: rgb(247, 249, 234);
+			}
+
+			#display{
+				font-size: x-large;
+				color:maroon;
+			}
+
+			.left-button{
+				width: 60px;
+				height: 60px;
+				font-size: larger;
+				background-color: thistle;
+				color:rebeccapurple;
+				border-color: thistle;
+				border-radius: 20%;
+			}
+
+			.right-button{
+				width: 60px;
+				height: 60px;
+				font-size: larger;
+				background-color:rgb(158, 235, 158);
+				border-color:rgb(158, 235, 158);
+				color:darkgreen;
+				border-radius: 20%;
+			}
+
+			.clear-button{
+				font-size: large;
+				height: 50px;
+				width: 120px;
+				background-color: rgb(250, 240, 203);
+				border-color: rgb(250, 240, 203);
+				color:olive;
+				border-radius: 15%;
+			}
+
+		</style>
+	</head>
+	<body>
+		
+		<p id='display'>
+			0
+		</p>
+
+		<p>
+			<button onclick="
+				calculation += '1';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				1
+		</button>
+			
+			<button onclick="
+				calculation += '2';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				2
+		</button>
+
+			<button onclick="
+				calculation += '3';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				3
+		</button>
+			
+			<button onclick="
+				calculation += ' + ';
+				document.getElementById('display').innerText = calculation;"
+				class="right-button">
+				+
+		</button>
+
+		</p>
+
+		<p>
+			<button onclick="
+				calculation += '4';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				4
+		</button>
+
+			<button onclick="
+				calculation += '5';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				5
+		</button>
+
+			<button onclick="
+				calculation += '6';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				6
+		</button>
+
+			<button onclick="
+				calculation += ' - ';
+				document.getElementById('display').innerText = calculation;"
+				class="right-button">
+				-
+		</button>
+
+		</p>
+
+		<p>
+
+			<button onclick="
+				calculation += '7';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				7
+		</button>
+
+			<button onclick="
+				calculation += '8';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				8	
+			</button>
+
+			<button onclick="
+				calculation += '9';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				9
+			</button>
+
+			<button onclick="
+				calculation += ' * ';
+				document.getElementById('display').innerText = calculation;"
+				class="right-button">
+				*
+			</button>
+
+		</p>
+
+		<p>
+
+			<button onclick="
+				calculation += '0';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				0
+			</button>
+
+			<button onclick="
+				calculation += '.';
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				.
+			</button>
+						
+			<button onclick="
+				calculation = eval(calculation);
+				document.getElementById('display').innerText = calculation;"
+				class="left-button">
+				=
+		</button>
+
+			<button onclick="
+				calculation += ' / ';
+				document.getElementById('display').innerText = calculation"
+				class="right-button">
+				/
+		</button>
+
+		</p>
+
+		<p>
+			<button onclick="
+				calculation = '';
+				document.getElementById('display').innerText = '';"
+				class="clear-button">
+				Clear
+			</button>
+		</p>
+
+			<script>
+				let calculation = '';
+				document.getElementById('display').innerText = calculation;
+			</script>
+
+	</body>
+</html>
