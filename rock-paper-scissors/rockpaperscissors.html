@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rock Paper Scissors Game</title>
+    <style>
+      
+      .rps{
+        width: 300px;
+        height: auto;
+      }
+
+      button{
+        padding: 0;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+      }
+
+      body{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: black;
+      }
+
+      .text{
+        color: blanchedalmond;
+        font-size: xx-large;
+      }
+
+    </style>
+  </head>
+  <body>
+    <p>
+      <button onclick="
+        let computerPick = '';
+        let randomNr = Math.random();
+        
+        if (0 <= randomNr && randomNr < 1/3){
+          computerPick = 'rock';;
+        }
+
+        else if (1/3 <= randomNr && randomNr < 2/3){
+          computerPick = 'paper';
+        }
+
+        else if (2/3 <= randomNr && randomNr <= 1){
+          computerPick = 'scissors';
+        }
+
+
+        if (computerPick === 'rock'){
+          ties ++;
+          document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
+          document.getElementById('score0').innerText = `Tie: ${ties}`;
+        }
+
+        else if (computerPick === 'paper'){
+          losses ++;
+          document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
+          document.getElementById('score1').innerText = `Computer: ${losses}`;
+        }
+
+        else if (computerPick === 'scissors'){
+          wins ++;
+          document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
+          document.getElementById('score2').innerText = `You: ${wins}`;
+        }
+        ">
+        <img class="rps" src="rock.png"/></button>
+
+
+
+      <button onclick="
+        computerPick = '';
+        randomNr = Math.random();
+        if (0 <= randomNr && randomNr < 1/3){
+          computerPick = 'rock';
+        }
+
+        else if (1/3 <= randomNr && randomNr < 2/3){
+          computerPick = 'paper';
+        }
+
+        else if (2/3 <= randomNr && randomNr <= 1){
+          computerPick = 'scissors';
+        }
+        
+
+        if (computerPick === 'rock'){
+          wins ++;
+          document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
+          document.getElementById('score2').innerText = `You: ${wins}`;
+        }
+
+        else if (computerPick === 'paper'){
+          ties ++;
+          document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
+          document.getElementById('score0').innerText = `Tie: ${ties}`;
+        }
+
+        else if (computerPick === 'scissors'){
+          losses ++;
+          document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
+          document.getElementById('score1').innerText = `Computer: ${losses}`;
+        }        
+        ">
+        <img class="rps" src="paper.png"/></button>
+
+
+      
+      <button onclick="
+        randomNr = Math.random();
+        computerPick = '';
+
+        if (0 <= randomNr && randomNr < 1/3){
+          computerPick = 'rock';
+        }
+
+        else if (1/3 <= randomNr && randomNr < 2/3){
+          computerPick = 'paper';
+        }
+
+        else if (2/3 <= randomNr && randomNr <= 1){
+          computerPick = 'scissors';
+        }
+
+
+        if (computerPick === 'rock'){
+          losses ++;
+          document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
+          document.getElementById('score1').innerText = `Computer: ${losses}`;
+        }
+
+        else if (computerPick === 'paper'){
+          wins ++;
+          document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
+          document.getElementById('score2').innerText = `You: ${wins}`;
+        }
+
+        else if (computerPick === 'scissors'){
+          ties ++;
+          document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
+          document.getElementById('score0').innerText = `Tie: ${ties}`;
+        }
+
+      ">
+      <img class="rps" src='scissors.png'/></button>
+    
+    </p>
+    <div class ='text' id="computer"></div>
+    <p class="text">SCORE</p>
+    <div class="text">
+      <div id="score2"></div>
+      <div id="score1"></div>
+      <div id="score0"></div>
+    </div>
+
+    <script>
+      let wins = 0;
+      let losses = 0;
+      let ties = 0;
+
+    </script>
+  
+  </body>
+</html>
