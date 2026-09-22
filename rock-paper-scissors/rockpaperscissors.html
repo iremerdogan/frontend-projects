@@ -29,47 +29,59 @@
         font-size: xx-large;
       }
 
+      .reset{
+        font-size: large;
+        background-color: blanchedalmond;
+        width: 120px;
+        height: 35px;
+      }
+
     </style>
   </head>
   <body>
     <p>
       <button onclick="
-        let computerPick = computerMove();
-        playGame(computerPick, 'rock');
+        playGame('rock');
         ">
         <img class="rps" src="rock.png"/></button>
 
 
       <button onclick="
-        computerPick = computerMove();
-        playGame(computerPick, 'paper');
+        playGame('paper');
         ">
         <img class="rps" src="paper.png"/></button>
 
       
       <button onclick="
-        computerPick = computerMove();
-        playGame(computerPick, 'scissors');
+        playGame('scissors');
       ">
       <img class="rps" src='scissors.png'/></button>
     
     </p>
     <div class ='text' id="computer"></div>
     <p class="text">SCORE</p>
-    <div class="text">
-      <div id="score2"></div>
-      <div id="score1"></div>
-      <div id="score0"></div>
+    <div class="text" id="score">
+      You: 0</br>
+      Computer: 0</br>
+      Tie: 0
     </div>
+    
+    <p>
+    <button onclick="
+      resetGame();
+      " class="reset">Reset Score</button></p>
 
     <script>
-      let wins = 0;
-      let losses = 0;
-      let ties = 0;
+      const score = { 
+        you : 0,
+        computer: 0,
+        tie : 0
+    };
+
 
       function computerMove(){
-        randomNr = Math.random();
-        computerPick = '';
+        let randomNr = Math.random();
+        let computerPick = '';
 
         if (0 <= randomNr && randomNr < 1/3){
           computerPick = 'rock';
@@ -86,58 +98,69 @@
         return computerPick;
       }
 
-      function playGame(computerPick, personsChoice){
-          if (personsChoice === 'rock'){
-            if (computerPick === 'rock'){
-              ties ++;
-              document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
-              document.getElementById('score0').innerText = `Tie: ${ties}`;
+      function playGame(playerChoice){
+        const computerPick = computerMove();
+        
+        if (computerPick === playerChoice){
+          score.tie ++;
+          displayComputersMove(computerPick);
+          updateScore();
+        
+        } else if (playerChoice === 'rock'){
             
-            } else if (computerPick === 'paper'){
-              losses ++;
-              document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
-              document.getElementById('score1').innerText = `Computer: ${losses}`;
-            
-            } else if (computerPick === 'scissors'){
-              wins ++;
-              document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
-              document.getElementById('score2').innerText = `You: ${wins}`;
-            }
-
-        } else if (personsChoice === 'paper'){
-            if (computerPick === 'rock'){
-              wins ++;
-              document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
-              document.getElementById('score2').innerText = `You: ${wins}`;
-            
-            } else if (computerPick === 'paper'){
-              ties ++;
-              document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
-              document.getElementById('score0').innerText = `Tie: ${ties}`;
+            if (computerPick === 'paper'){
+              score.computer ++;
+              displayComputersMove(computerPick);
+              updateScore();
             
             } else if (computerPick === 'scissors'){
-              losses ++;
-              document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
-              document.getElementById('score1').innerText = `Computer: ${losses}`;
+              score.you ++;
+              displayComputersMove(computerPick);
+              updateScore();
             }
 
-        } else if (personsChoice === 'scissors'){
+        } else if (playerChoice === 'paper'){
+
             if (computerPick === 'rock'){
-            losses ++;
-            document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
-            document.getElementById('score1').innerText = `Computer: ${losses}`;
+              score.you ++;
+              displayComputersMove(computerPick);
+              updateScore();
+            
+            } else if (computerPick === 'scissors'){
+              score.computer ++;
+              displayComputersMove(computerPick);
+              updateScore();
+            }
+
+        } else if (playerChoice === 'scissors'){
+          
+              if (computerPick === 'rock'){
+              score.computer ++;
+              displayComputersMove(computerPick);
+              updateScore();
           
           } else if (computerPick === 'paper'){
-              wins ++;
-              document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
-              document.getElementById('score2').innerText = `You: ${wins}`;
-          
-            } else if (computerPick === 'scissors'){
-              ties ++;
-              document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`;
-              document.getElementById('score0').innerText = `Tie: ${ties}`;
+              score.you ++;
+              displayComputersMove(computerPick);
+              updateScore();
             }
         }
+      }
+
+      function displayComputersMove(computerPick){
+        document.getElementById('computer').innerText = `Computer's Move: ${computerPick}`}
+
+      function updateScore(){
+        document.getElementById('score').innerHTML =
+        `You: ${score.you}</br>
+         Computer: ${score.computer}</br>
+         Tie: ${score.tie}`
+      };
+
+      function resetGame(){
+        score.you = 0;
+        score.computer = 0;
+        score.tie = 0;
       }
 
     </script>
